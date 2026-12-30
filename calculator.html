@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة معدل البكالوريا الرسمية 2027 — Your Dourosek</title>
+  <meta name="description" content="احسب معدل شهادة البكالوريا بالجزائر لجميع الشعب الست وفق المعاملات الرسمية لوزارة التربية الوطنية مع خيار التربية البدنية واللغة الأمازيغية." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    if (localStorage.getItem("yd_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Shared Sticky Navbar -->
+  <div id="site-navbar"></div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Page Header -->
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <h1 class="text-2xl sm:text-4xl font-black mb-2">حاسبة معدل البكالوريا الرسمية</h1>
+      <p class="text-sm sm:text-base yd-text-muted">
+        اختر شعبتك وأدخل نقاطك من 20 لحساب المعدل الفوري وفق المعاملات الرسمية لوزارة التربية الوطنية الجزائرية.
+      </p>
+    </div>
+
+    <!-- Stream Selector Pills -->
+    <div class="yd-surface rounded-2xl p-4 sm:p-5 mb-6">
+      <div class="text-xs sm:text-sm font-bold mb-3">اختر الشعبة الدراسية:</div>
+      <div id="calc-stream-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Subjects Input Table -->
+      <section class="lg:col-span-8 yd-surface rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b yd-border mb-4">
+          <div>
+            <h2 id="calc-current-stream-title" class="text-lg sm:text-xl font-extrabold"></h2>
+            <p class="text-xs yd-text-muted mt-0.5">أدخل النقطة بين 0 و 20 (يمكنك استعمال الكسور مثل 14.5)</p>
+          </div>
+          <button
+            type="button"
+            id="reset-grades-btn"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer shrink-0"
+          >
+            مسح النقاط
+          </button>
+        </div>
+
+        <!-- Core Subjects Rows -->
+        <div id="subjects-inputs" class="space-y-3"></div>
+
+        <!-- Optional Subjects Toggles -->
+        <div class="mt-6 pt-5 border-t yd-border">
+          <div class="text-sm font-extrabold mb-3">المواد الاختيارية</div>
+          <div class="space-y-3">
+            <!-- التربية البدنية والرياضية -->
+            <div class="yd-surface-alt rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <label class="yd-switch" aria-label="تفعيل التربية البدنية">
+                  <input type="checkbox" id="toggle-sport" checked />
+                  <span class="yd-switch-slider"></span>
+                </label>
+                <div>
+                  <div class="text-sm font-bold">التربية البدنية والرياضية</div>
+                  <div class="text-xs yd-text-muted">المعامل: 1 (أوقف التفعيل إذا كنت معفى)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 sm:w-36">
+                <input
+                  type="number"
+                  id="grade-sport"
+                  min="0"
+                  max="20"
+                  step="0.25"
+                  inputmode="decimal"
+                  class="yd-input text-center font-bold !py-2"
+                  placeholder="0 - 20"
+                />
+                <span class="text-xs font-bold yd-text-muted shrink-0" dir="ltr">/20</span>
+              </div>
+            </div>
+
+            <!-- اللغة الأمازيغية -->
+            <div class="yd-surface-alt rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <label class="yd-switch" aria-label="تفعيل اللغة الأمازيغية">
+                  <input type="checkbox" id="toggle-tamazight" />
+                  <span class="yd-switch-slider"></span>
+                </label>
+                <div>
+                  <div class="text-sm font-bold">اللغة الأمازيغية</div>
+                  <div class="text-xs yd-text-muted">المعامل: 2 (مادة اختيارية)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 sm:w-36">
+                <input
+                  type="number"
+                  id="grade-tamazight"
+                  min="0"
+                  max="20"
+                  step="0.25"
+                  inputmode="decimal"
+                  disabled
+                  class="yd-input text-center font-bold !py-2 opacity-50"
+                  placeholder="0 - 20"
+                />
+                <span class="text-xs font-bold yd-text-muted shrink-0" dir="ltr">/20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Result Card (Sticky on Desktop) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+        <div class="yd-surface rounded-3xl p-6 text-center">
+          <div class="text-xs font-bold yd-text-muted mb-2">المعدل النهائي التقديري</div>
+
+          <div class="flex items-baseline justify-center gap-1 mb-2" dir="ltr">
+            <span id="final-average" class="text-5xl sm:text-6xl font-black tabular-nums yd-accent-text">0.00</span>
+            <span class="text-lg font-bold yd-text-muted">/ 20</span>
+          </div>
+
+          <div
+            id="mention-badge"
+            class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-extrabold mb-5 bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200"
+          >
+            أدخل نقاطك للحساب
+          </div>
+
+          <!-- Visual Progress Bar -->
+          <div class="w-full h-3.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-2" dir="ltr">
+            <div
+              id="average-progress-bar"
+              class="h-full rounded-full transition-all duration-300 ease-out bg-blue-600 dark:bg-sky-400"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold yd-text-muted mb-6" dir="ltr">
+            <span>0</span>
+            <span>10</span>
+            <span>15</span>
+            <span>20</span>
+          </div>
+
+          <!-- Summary Stats -->
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="yd-surface-alt rounded-2xl p-3.5">
+              <div class="text-[11px] font-semibold yd-text-muted mb-1">مجموع النقاط</div>
+              <div id="total-points" class="text-lg font-black tabular-nums">0.00</div>
+            </div>
+            <div class="yd-surface-alt rounded-2xl p-3.5">
+              <div class="text-[11px] font-semibold yd-text-muted mb-1">مجموع المعاملات</div>
+              <div id="total-coeffs" class="text-lg font-black tabular-nums">0</div>
+            </div>
+          </div>
+
+          <p class="text-[11px] yd-text-muted mt-5 leading-relaxed">
+            ملاحظة: يتم احتساب المعدل مباشرة وفق المعادلة الرسمية: مجموع (النقطة × المعامل) ÷ مجموع المعاملات.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <div id="site-footer"></div>
+
+  <script src="./js/shared.js"></script>
+  <script>
+    let currentStream = BAC_STREAMS[0];
+    const gradesBySubject = {};
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedLayout("calculator");
+      renderStreamTabs();
+      renderSubjectsForm();
+      setupOptionalToggles();
+      setupResetButton();
+      calculateAverage();
+    });
+
+    function renderStreamTabs() {
+      const container = document.getElementById("calc-stream-tabs");
+      if (!container) return;
+
+      container.innerHTML = BAC_STREAMS.map((stream) => {
+        const isActive = stream.id === currentStream.id;
+        return `
+          <button
+            type="button"
+            data-calc-stream="${stream.id}"
+            class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer truncate ${
+              isActive
+                ? "yd-accent-bg border-transparent shadow-sm"
+                : "yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400"
+            }"
+          >
+            ${escapeHtml(stream.name)}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-calc-stream]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = getStreamById(btn.getAttribute("data-calc-stream"));
+          if (!next) return;
+          currentStream = next;
+          renderStreamTabs();
+          renderSubjectsForm();
+          calculateAverage();
+        });
+      });
+    }
+
+    function renderSubjectsForm() {
+      const titleEl = document.getElementById("calc-current-stream-title");
+      const container = document.getElementById("subjects-inputs");
+      if (!container) return;
+
+      if (titleEl) {
+        titleEl.textContent = `مواد شعبة ${currentStream.name}`;
+      }
+
+      container.innerHTML = currentStream.coefficients
+        .map((item, idx) => {
+          const key = `${currentStream.id}__${idx}`;
+          const savedVal = gradesBySubject[key] ?? "";
+          return `
+            <div class="yd-surface-alt rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-center justify-between sm:justify-start gap-2.5 min-w-0">
+                <span class="font-bold text-sm truncate">${escapeHtml(item.name)}</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold yd-accent-soft shrink-0">
+                  معامل ${item.coeff}
+                </span>
+              </div>
+              <div class="flex items-center gap-2 sm:w-44 shrink-0">
+                <input
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="0.25"
+                  inputmode="decimal"
+                  data-subject-idx="${idx}"
+                  data-grade-key="${key}"
+                  value="${escapeHtml(savedVal)}"
+                  class="yd-input text-center font-bold !py-2"
+                  placeholder="0 - 20"
+                />
+                <span class="text-xs font-bold yd-text-muted shrink-0 w-14 text-left tabular-nums" id="weighted-${idx}">0.00</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll("input[data-subject-idx]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const raw = input.value;
+          const num = parseFloat(raw);
+          if (!isNaN(num) && num > 20) input.value = "20";
+          if (!isNaN(num) && num < 0) input.value = "0";
+          gradesBySubject[input.getAttribute("data-grade-key")] = input.value;
+          calculateAverage();
+        });
+      });
+    }
+
+    function setupOptionalToggles() {
+      const sportToggle = document.getElementById("toggle-sport");
+      const sportInput = document.getElementById("grade-sport");
+      const tamazightToggle = document.getElementById("toggle-tamazight");
+      const tamazightInput = document.getElementById("grade-tamazight");
+
+      const clampInput = (el) => {
+        const num = parseFloat(el.value);
+        if (!isNaN(num) && num > 20) el.value = "20";
+        if (!isNaN(num) && num < 0) el.value = "0";
+      };
+
+      sportToggle.addEventListener("change", () => {
+        sportInput.disabled = !sportToggle.checked;
+        sportInput.classList.toggle("opacity-50", !sportToggle.checked);
+        calculateAverage();
+      });
+
+      tamazightToggle.addEventListener("change", () => {
+        tamazightInput.disabled = !tamazightToggle.checked;
+        tamazightInput.classList.toggle("opacity-50", !tamazightToggle.checked);
+        calculateAverage();
+      });
+
+      sportInput.addEventListener("input", () => {
+        clampInput(sportInput);
+        calculateAverage();
+      });
+
+      tamazightInput.addEventListener("input", () => {
+        clampInput(tamazightInput);
+        calculateAverage();
+      });
+    }
+
+    function setupResetButton() {
+      document.getElementById("reset-grades-btn").addEventListener("click", () => {
+        currentStream.coefficients.forEach((_, idx) => {
+          delete gradesBySubject[`${currentStream.id}__${idx}`];
+        });
+        document.getElementById("grade-sport").value = "";
+        document.getElementById("grade-tamazight").value = "";
+        renderSubjectsForm();
+        calculateAverage();
+        showToast("تم مسح جميع النقاط");
+      });
+    }
+
+    function getMentionInfo(avg, hasAnyInput) {
+      if (!hasAnyInput) {
+        return {
+          text: "أدخل نقاطك للحساب",
+          badgeClass: "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200",
+          barClass: "bg-blue-600 dark:bg-sky-400",
+        };
+      }
+      if (avg >= 18) {
+        return {
+          text: "ممتاز 🎉",
+          badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300",
+          barClass: "bg-emerald-500",
+        };
+      }
+      if (avg >= 16) {
+        return {
+          text: "جيد جداً",
+          badgeClass: "bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300",
+          barClass: "bg-teal-500",
+        };
+      }
+      if (avg >= 14) {
+        return {
+          text: "جيد",
+          badgeClass: "bg-blue-100 text-blue-800 dark:bg-sky-500/20 dark:text-sky-300",
+          barClass: "bg-blue-600 dark:bg-sky-400",
+        };
+      }
+      if (avg >= 12) {
+        return {
+          text: "قريب من الجيد",
+          badgeClass: "bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300",
+          barClass: "bg-indigo-500",
+        };
+      }
+      if (avg >= 10) {
+        return {
+          text: "مقبول",
+          badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300",
+          barClass: "bg-amber-500",
+        };
+      }
+      return {
+        text: "راسب",
+        badgeClass: "bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300",
+        barClass: "bg-rose-500",
+      };
+    }
+
+    function calculateAverage() {
+      let totalPoints = 0;
+      let totalCoeffs = 0;
+      let hasAnyInput = false;
+
+      currentStream.coefficients.forEach((item, idx) => {
+        const input = document.querySelector(`input[data-subject-idx="${idx}"]`);
+        const raw = input ? input.value.trim() : "";
+        const val = raw === "" ? 0 : Math.min(20, Math.max(0, parseFloat(raw) || 0));
+        if (raw !== "") hasAnyInput = true;
+
+        const weighted = val * item.coeff;
+        totalPoints += weighted;
+        totalCoeffs += item.coeff;
+
+        const weightedEl = document.getElementById(`weighted-${idx}`);
+        if (weightedEl) {
+          weightedEl.textContent = weighted.toFixed(2);
+        }
+      });
+
+      // Optional: Sport (coeff 1)
+      if (document.getElementById("toggle-sport").checked) {
+        const rawSport = document.getElementById("grade-sport").value.trim();
+        const valSport = rawSport === "" ? 0 : Math.min(20, Math.max(0, parseFloat(rawSport) || 0));
+        if (rawSport !== "") hasAnyInput = true;
+        totalPoints += valSport * 1;
+        totalCoeffs += 1;
+      }
+
+      // Optional: Tamazight (coeff 2)
+      if (document.getElementById("toggle-tamazight").checked) {
+        const rawTam = document.getElementById("grade-tamazight").value.trim();
+        const valTam = rawTam === "" ? 0 : Math.min(20, Math.max(0, parseFloat(rawTam) || 0));
+        if (rawTam !== "") hasAnyInput = true;
+        totalPoints += valTam * 2;
+        totalCoeffs += 2;
+      }
+
+      const avg = totalCoeffs > 0 ? totalPoints / totalCoeffs : 0;
+      const mention = getMentionInfo(avg, hasAnyInput);
+
+      document.getElementById("final-average").textContent = avg.toFixed(2);
+      document.getElementById("total-points").textContent = totalPoints.toFixed(2);
+      document.getElementById("total-coeffs").textContent = String(totalCoeffs);
+
+      const badge = document.getElementById("mention-badge");
+      badge.textContent = mention.text;
+      badge.className = `inline-flex items-center px-4 py-1.5 rounded-full text-sm font-extrabold mb-5 ${mention.badgeClass}`;
+
+      const bar = document.getElementById("average-progress-bar");
+      bar.style.width = `${Math.min(100, Math.max(0, (avg / 20) * 100))}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ease-out ${mention.barClass}`;
+    }
+  </script>
+</body>
+</html>

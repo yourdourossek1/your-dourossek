@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحميل الملف — Your Dourosek</title>
+  <meta name="description" content="صفحة تحميل ملخصات ومواضيع بكالوريا 2027 عبر منصة Your Dourosek." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    if (localStorage.getItem("yd_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Shared Sticky Navbar -->
+  <div id="site-navbar"></div>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Back Link -->
+    <a
+      href="./index.html"
+      class="inline-flex items-center gap-1.5 text-sm font-bold yd-text-secondary hover:text-blue-700 dark:hover:text-sky-300 transition-colors mb-6"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+      </svg>
+      <span>العودة إلى الرئيسية</span>
+    </a>
+
+    <!-- AD_SLOT_TOP -->
+    <div class="yd-ad-slot rounded-2xl p-4 mb-6 text-center min-h-[92px] flex flex-col items-center justify-center">
+      <!-- ضع كود الإعلان العلوي هنا (Adsterra / Monetag / AdSense 728x90 أو 320x100) -->
+      <span class="text-xs font-bold opacity-70">مساحة إعلانية (AD_SLOT_TOP)</span>
+      <span class="text-[11px] opacity-55 mt-0.5">مجهزة لوضع كود Adsterra أو Monetag أو AdSense</span>
+    </div>
+
+    <!-- Loading / Error State -->
+    <div id="download-loading" class="yd-surface rounded-3xl p-10 text-center">
+      <div class="w-10 h-10 border-4 border-slate-200 dark:border-slate-700 border-t-blue-600 dark:border-t-sky-400 rounded-full animate-spin mx-auto mb-3"></div>
+      <p class="font-bold yd-text-secondary">جاري تحميل بيانات الملف...</p>
+    </div>
+
+    <div id="download-error" class="hidden yd-surface rounded-3xl p-10 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+        </svg>
+      </div>
+      <h1 class="text-xl font-extrabold mb-2">عذراً، لم يتم العثور على هذا الملف</h1>
+      <p class="text-sm yd-text-muted mb-6">قد يكون الرابط غير صحيح أو تم حذف الملف من قاعدة البيانات.</p>
+      <a href="./index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold yd-accent-bg">
+        تصفح الملفات المتاحة
+      </a>
+    </div>
+
+    <!-- Main File Card -->
+    <section id="download-card" class="hidden yd-surface rounded-3xl p-6 sm:p-8 yd-fade-in">
+      <!-- Category & Year Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span id="file-category-badge" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold"></span>
+        <span id="file-year-badge" class="text-xs font-bold yd-text-muted yd-surface-alt px-3 py-1 rounded-xl"></span>
+      </div>
+
+      <h1 id="file-title" class="text-xl sm:text-2xl font-black leading-relaxed mb-6"></h1>
+
+      <!-- Metadata Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div class="yd-surface-alt rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold yd-text-muted mb-1">الشعبة</div>
+          <div id="file-stream" class="text-sm font-bold truncate"></div>
+        </div>
+        <div class="yd-surface-alt rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold yd-text-muted mb-1">المادة</div>
+          <div id="file-subject" class="text-sm font-bold truncate"></div>
+        </div>
+        <div class="yd-surface-alt rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold yd-text-muted mb-1">حجم الملف</div>
+          <div id="file-size" class="text-sm font-bold" dir="ltr"></div>
+        </div>
+        <div class="yd-surface-alt rounded-2xl p-3.5">
+          <div class="text-[11px] font-semibold yd-text-muted mb-1">السنة</div>
+          <div id="file-year" class="text-sm font-bold"></div>
+        </div>
+      </div>
+
+      <!-- 10-Second Animated Countdown Area -->
+      <div id="countdown-panel" class="yd-surface-alt rounded-2xl p-6 sm:p-8 text-center">
+        <div class="relative w-28 h-28 mx-auto mb-4">
+          <svg class="w-28 h-28" viewBox="0 0 100 100">
+            <circle class="yd-ring-track" cx="50" cy="50" r="42" stroke-width="8" fill="none"></circle>
+            <circle
+              id="countdown-ring"
+              class="yd-ring-progress"
+              cx="50"
+              cy="50"
+              r="42"
+              stroke-width="8"
+              stroke-linecap="round"
+              fill="none"
+              stroke-dasharray="263.89"
+              stroke-dashoffset="0"
+            ></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="download-timer-text" class="text-3xl font-black tabular-nums yd-accent-text">10</span>
+            <span class="text-[10px] font-bold yd-text-muted">ثانية</span>
+          </div>
+        </div>
+        <p class="text-base font-extrabold mb-1">جاري تجهيز رابط التحميل...</p>
+        <p class="text-xs sm:text-sm yd-text-muted">يرجى الانتظار قليلاً، سيظهر زر التحميل المباشر تلقائياً بعد انتهاء العداد.</p>
+      </div>
+
+      <!-- Final Download Action (Revealed after countdown) -->
+      <div id="ready-panel" class="hidden text-center py-4 yd-fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 text-xs font-bold mb-4">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+          </svg>
+          <span>رابط التحميل جاهز الآن!</span>
+        </div>
+        <div>
+          <a
+            id="final-download-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-10 py-4 rounded-2xl text-base font-extrabold yd-accent-bg shadow-md hover:shadow-lg transition-all"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>اضغط هنا للتحميل المباشر</span>
+          </a>
+        </div>
+        <p class="text-xs yd-text-muted mt-3">إذا لم يبدأ التحميل، تأكد من السماح للنوافذ المنبثقة أو أعد المحاولة.</p>
+      </div>
+    </section>
+
+    <!-- AD_SLOT_BOTTOM -->
+    <div class="yd-ad-slot rounded-2xl p-4 mt-6 text-center min-h-[110px] flex flex-col items-center justify-center">
+      <!-- ضع كود الإعلان السفلي هنا (Adsterra / Monetag / AdSense 300x250 أو Native Banner) -->
+      <span class="text-xs font-bold opacity-70">مساحة إعلانية (AD_SLOT_BOTTOM)</span>
+      <span class="text-[11px] opacity-55 mt-0.5">مجهزة لوضع كود Adsterra أو Monetag أو AdSense</span>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <div id="site-footer"></div>
+
+  <script src="./js/shared.js"></script>
+  <script>
+    const DOWNLOAD_WAIT_SECONDS = 10;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 42; // 263.89
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedLayout("");
+      initDownloadPage();
+    });
+
+    async function initDownloadPage() {
+      const params = new URLSearchParams(window.location.search);
+      const fileId = params.get("id");
+
+      const loadingEl = document.getElementById("download-loading");
+      const errorEl = document.getElementById("download-error");
+      const cardEl = document.getElementById("download-card");
+
+      if (!fileId) {
+        loadingEl.classList.add("hidden");
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const files = await fetchDatabase();
+        const file = files.find((item) => String(item.id) === String(fileId));
+
+        if (!file) {
+          loadingEl.classList.add("hidden");
+          errorEl.classList.remove("hidden");
+          return;
+        }
+
+        document.title = `تحميل: ${file.title} — Your Dourosek`;
+
+        const badgeEl = document.getElementById("file-category-badge");
+        badgeEl.textContent = file.category;
+        badgeEl.className = `inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold ${getCategoryBadgeClass(file.category)}`;
+
+        document.getElementById("file-year-badge").textContent = `دورة ${file.year}`;
+        document.getElementById("file-title").textContent = file.title;
+        document.getElementById("file-stream").textContent = file.streamLabel || file.stream;
+        document.getElementById("file-subject").textContent = file.subject;
+        document.getElementById("file-size").textContent = file.fileSize || "PDF";
+        document.getElementById("file-year").textContent = file.year;
+        document.getElementById("final-download-btn").href = file.downloadUrl || "#";
+
+        loadingEl.classList.add("hidden");
+        cardEl.classList.remove("hidden");
+
+        startDownloadCountdown();
+      } catch (err) {
+        loadingEl.classList.add("hidden");
+        errorEl.classList.remove("hidden");
+      }
+    }
+
+    function startDownloadCountdown() {
+      const timerText = document.getElementById("download-timer-text");
+      const ring = document.getElementById("countdown-ring");
+      const countdownPanel = document.getElementById("countdown-panel");
+      const readyPanel = document.getElementById("ready-panel");
+
+      let remaining = DOWNLOAD_WAIT_SECONDS;
+      timerText.textContent = String(remaining);
+      ring.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+      ring.style.strokeDashoffset = "0";
+
+      const interval = setInterval(() => {
+        remaining -= 1;
+        const progress = (DOWNLOAD_WAIT_SECONDS - Math.max(remaining, 0)) / DOWNLOAD_WAIT_SECONDS;
+        ring.style.strokeDashoffset = String(progress * RING_CIRCUMFERENCE);
+
+        if (remaining > 0) {
+          timerText.textContent = String(remaining);
+        } else {
+          timerText.textContent = "0";
+          clearInterval(interval);
+          setTimeout(() => {
+            countdownPanel.classList.add("hidden");
+            readyPanel.classList.remove("hidden");
+          }, 300);
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

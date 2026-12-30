@@ -1,0 +1,634 @@
+/* =====================================================================
+   Your Dourosek — Shared Custom Styles (Light & Dark Blue Theme)
+   Works seamlessly alongside Tailwind CSS CDN
+   ===================================================================== */
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-text: #1d4ed8;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px -12px rgba(29, 78, 216, 0.14);
+}
+
+html.dark {
+  --bg-page: #0b1120;
+  --bg-surface: #1e293b;
+  --bg-surface-alt: #131c31;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-text: #38bdf8;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 44px -14px rgba(2, 6, 23, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Theme utility classes backed by CSS variables */
+.yd-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.yd-surface-alt {
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.yd-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.yd-text-secondary {
+  color: var(--text-secondary);
+}
+
+.yd-text-muted {
+  color: var(--text-muted);
+}
+
+.yd-border {
+  border-color: var(--border-color);
+}
+
+.yd-accent-text {
+  color: var(--accent-text);
+}
+
+.yd-accent-bg {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+html.dark .yd-accent-bg {
+  color: #0b1120;
+}
+
+.yd-accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+
+.yd-accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Sticky Navbar */
+.yd-navbar {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html.dark .yd-navbar {
+  background-color: rgba(11, 17, 32, 0.88);
+}
+
+/* Hero subtle atmosphere (no harsh grids/gradients) */
+.yd-hero {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(29, 78, 216, 0.08), transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(14, 165, 233, 0.07), transparent 42%),
+    var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+html.dark .yd-hero {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(30, 64, 175, 0.22), transparent 46%),
+    #0f172a;
+}
+
+/* Countdown boxes */
+.yd-timer-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+html.dark .yd-timer-box {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+/* Form controls */
+.yd-input {
+  width: 100%;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  font-family: "Cairo", system-ui, sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.yd-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.yd-input::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Tabs */
+.yd-tab {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.yd-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.yd-tab.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+html.dark .yd-tab.active {
+  color: #0b1120;
+}
+
+/* Circular Countdown SVG on download.html */
+.yd-ring-track {
+  stroke: var(--border-color);
+}
+
+.yd-ring-progress {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 1s linear;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Ad Slot Placeholder */
+.yd-ad-slot {
+  background-color: var(--bg-surface-alt);
+  border: 1.5px dashed var(--border-color);
+  color: var(--text-muted);
+}
+
+/* Smooth fade-in animation */
+@keyframes ydFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yd-fade-in {
+  animation: ydFadeIn 0.28s ease-out both;
+}
+
+/* Hide scrollbars cleanly for horizontal tab rows on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Toggle Switch */
+.yd-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.yd-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.yd-switch-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+html.dark .yd-switch-slider {
+  background-color: #475569;
+}
+
+.yd-switch-slider::before {
+  content: "";
+  position: absolute;
+  height: 1.125rem;
+  width: 1.125rem;
+  right: 0.1875rem;
+  bottom: 0.1875rem;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.yd-switch input:checked + .yd-switch-slider {
+  background-color: var(--accent);
+}
+
+.yd-switch input:checked + .yd-switch-slider::before {
+  transform: translateX(-1.25rem);
+}
+
+/* Toast notification */
+.yd-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.yd-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =====================================================================
+   BAC-Story Twin Layout: Ticker Bar, Bottom Tab Bar & More Drawer
+   ===================================================================== */
+
+/* Reserve safe space at bottom so fixed tab bar never overlaps footer/content */
+body.has-bottom-nav {
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  body.has-bottom-nav {
+    padding-bottom: 0;
+  }
+}
+
+/* Announcements Ticker Bar (RTL continuous scroll) */
+.yd-ticker-wrap {
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--accent-soft);
+}
+
+.yd-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: ydTickerRTL 32s linear infinite;
+}
+
+.yd-ticker-wrap:hover .yd-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ydTickerRTL {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+/* Fixed Bottom Tab Bar (Mobile-first app bar) */
+.yd-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -4px 20px -8px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .yd-bottom-nav {
+  background-color: rgba(11, 17, 32, 0.95);
+  box-shadow: 0 -4px 24px -8px rgba(0, 0, 0, 0.55);
+}
+
+.yd-bottom-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.55rem 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: color 0.18s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+
+.yd-bottom-tab.active,
+.yd-bottom-tab:hover {
+  color: var(--accent-text);
+}
+
+.yd-bottom-tab.active svg {
+  transform: translateY(-1px);
+}
+
+/* More Drawer & Contact Modal Overlay */
+.yd-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.yd-drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.yd-drawer-panel {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 70;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  transform: translateY(100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -16px 40px -12px rgba(15, 23, 42, 0.25);
+}
+
+.yd-drawer-panel.open {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .yd-drawer-panel {
+    left: auto;
+    right: 50%;
+    bottom: 50%;
+    width: min(92vw, 28rem);
+    border-radius: 1.5rem;
+    border: 1px solid var(--border-color);
+    transform: translate(50%, 60%) scale(0.96);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+
+  .yd-drawer-panel.open {
+    transform: translate(50%, 50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Keep toast above bottom navigation bar on mobile */
+.yd-toast {
+  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .yd-toast {
+    bottom: 1.5rem;
+  }
+}
+
+/* =====================================================================
+   Modern 2-Column Section Cards & Custom Stream Selector
+   Strictly adapts to existing Light (#FFFFFF/#F8FAFC) & Dark Blue theme
+   ===================================================================== */
+
+.yd-stream-trigger {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.yd-stream-trigger:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.yd-stream-trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.yd-section-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  min-height: 7.25rem;
+  padding: 1.15rem 0.9rem;
+  border-radius: 1.15rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.yd-section-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.yd-section-card:active {
+  transform: translateY(0);
+}
+
+.yd-section-card.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.yd-section-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  color: var(--accent-text);
+  transition: transform 0.2s ease;
+}
+
+.yd-section-card:hover .yd-section-icon {
+  transform: scale(1.06);
+}
+
+.yd-section-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  .yd-section-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: right;
+    min-height: 5.5rem;
+    padding: 1.1rem 1.25rem;
+    gap: 0.9rem;
+  }
+
+  .yd-section-title {
+    font-size: 0.95rem;
+  }
+}
+
+.yd-new-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.3;
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+html.dark .yd-new-badge {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.yd-stream-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 1rem;
+  background-color: var(--bg-surface-alt);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+
+.yd-stream-option:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.yd-stream-option.is-selected {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.yd-cat-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.yd-cat-heading-bar {
+  width: 0.3rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}

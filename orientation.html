@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل التوجيه والجامعة — Your Dourosek</title>
+  <meta name="description" content="دليل التجنيد العسكري، تعريف التخصصات الجامعية في الجزائر، وجدول معدلات القبول الدنيا لدورة 2026 على منصة Your Dourosek." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    if (localStorage.getItem("yd_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Shared Sticky Navbar -->
+  <div id="site-navbar"></div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Page Header -->
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <h1 class="text-2xl sm:text-4xl font-black mb-2">الجامعة والتوجيه الجامعي</h1>
+      <p class="text-sm sm:text-base yd-text-muted">
+        مرجعك العملي لاختيار تخصصك الجامعي بعد البكالوريا: تعريف التخصصات الجامعية ومعدلات القبول المرجعية لدورة 2026.
+      </p>
+    </div>
+
+    <!-- Main Section Tabs -->
+    <div class="yd-surface rounded-2xl p-2 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-xl mx-auto">
+      <button type="button" data-ori-tab="majors" class="yd-tab rounded-xl py-3 px-4 text-sm font-bold cursor-pointer">
+        تعريف التخصصات
+      </button>
+      <button type="button" data-ori-tab="thresholds" class="yd-tab rounded-xl py-3 px-4 text-sm font-bold cursor-pointer">
+        معدلات القبول 2026
+      </button>
+    </div>
+
+    <!-- 1. Major Definitions & Guides Panel -->
+    <section id="panel-majors" class="hidden space-y-6 yd-fade-in">
+      <div class="yd-surface rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="max-w-2xl">
+          <h2 class="text-xl sm:text-2xl font-extrabold mb-1">تعريف التخصصات الجامعية والمدارس العليا</h2>
+          <p class="text-sm yd-text-muted leading-relaxed">
+            اكتشف طبيعة الدراسة، الشعب المقبولة، مدة التكوين، والفرص المهنية لكل تخصص قبل ملء بطاقة الرغبات.
+          </p>
+        </div>
+        <a
+          href="./download.html?id=ori-majors-01"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold yd-accent-bg shadow-sm shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          <span>تحميل الموسوعة PDF</span>
+        </a>
+      </div>
+
+      <div id="majors-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="majors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. 2026 University Acceptance Thresholds Panel -->
+    <section id="panel-thresholds" class="hidden space-y-6 yd-fade-in">
+      <div class="yd-surface rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="max-w-2xl">
+          <h2 class="text-xl sm:text-2xl font-extrabold mb-1">معدلات القبول الدنيا — دورة 2026</h2>
+          <p class="text-sm yd-text-muted leading-relaxed">
+            جدول مرجعي استرشادي يعرض أبرز معدلات القبول الدنيا لدورة 2026 لمساعدتك في تحديد هدفك الواقعي خلال تحضيرك لبكالوريا 2027.
+          </p>
+        </div>
+        <a
+          href="./download.html?id=ori-thresholds-2026"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold yd-accent-bg shadow-sm shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          <span>تحميل الجدول PDF</span>
+        </a>
+      </div>
+
+      <!-- Search & Category Filter -->
+      <div class="yd-surface rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        <div class="relative flex-1">
+          <input
+            type="search"
+            id="thresholds-search"
+            class="yd-input !py-2.5"
+            placeholder="ابحث عن تخصص أو مدرسة أو شعبة (مثال: طب، ESI، أساتذة)..."
+          />
+        </div>
+        <select id="thresholds-category" class="yd-input md:w-56 !py-2.5 cursor-pointer">
+          <option value="الكل">جميع الفئات</option>
+          <option value="علوم طبية">علوم طبية</option>
+          <option value="مدارس عليا">مدارس عليا</option>
+          <option value="مدارس الأساتذة">مدارس الأساتذة</option>
+          <option value="تكنولوجيا وهندسة">تكنولوجيا وهندسة</option>
+          <option value="اقتصاد وتسيير">اقتصاد وتسيير</option>
+          <option value="آداب ولغات">آداب ولغات</option>
+        </select>
+      </div>
+
+      <!-- Thresholds Table -->
+      <div class="yd-surface rounded-3xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr class="yd-surface-alt border-b yd-border text-xs sm:text-sm font-extrabold">
+                <th class="py-3.5 px-4">التخصص / المدرسة</th>
+                <th class="py-3.5 px-4">الفئة</th>
+                <th class="py-3.5 px-4">الشعب المطلوبة</th>
+                <th class="py-3.5 px-4 text-center">معدل القبول 2026</th>
+              </tr>
+            </thead>
+            <tbody id="thresholds-tbody" class="divide-y divide-slate-200 dark:divide-slate-700 text-sm"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 yd-surface-alt border-t yd-border text-xs yd-text-muted">
+          ملاحظة: هذه المعدلات مرجعية استرشادية وقد تختلف قليلاً حسب الولاية، الأولوية، ونوع المعدل الموزون المعتمد من وزارة التعليم العالي.
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloadable Orientation Guides from data.json -->
+    <section class="mt-14">
+      <h2 class="text-xl sm:text-2xl font-extrabold mb-4">ملفات التوجيه والأدلة الجاهزة للتحميل</h2>
+      <div id="orientation-downloads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <div id="site-footer"></div>
+
+  <script src="./js/shared.js?v=3"></script>
+  <script src="./js/portal-data.js?v=3"></script>
+  <script>
+    let activeOriTab = "majors";
+    let selectedMajorCategory = "الكل";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedLayout("orientation");
+
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab");
+      if (tabParam === "majors" || tabParam === "thresholds") {
+        activeOriTab = tabParam;
+      }
+
+      document.querySelectorAll("[data-ori-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeOriTab = btn.getAttribute("data-ori-tab");
+          updateOriTabUI();
+        });
+      });
+
+      renderMajorsSection();
+      setupThresholdsControls();
+      renderThresholdsTable();
+      loadOrientationDownloads();
+      updateOriTabUI();
+    });
+
+    function updateOriTabUI() {
+      document.querySelectorAll("[data-ori-tab]").forEach((btn) => {
+        const isActive = btn.getAttribute("data-ori-tab") === activeOriTab;
+        btn.classList.toggle("active", isActive);
+      });
+
+      document.getElementById("panel-majors").classList.toggle("hidden", activeOriTab !== "majors");
+      document.getElementById("panel-thresholds").classList.toggle("hidden", activeOriTab !== "thresholds");
+    }
+
+    function renderMajorsSection() {
+      const tabsEl = document.getElementById("majors-filter-tabs");
+      const gridEl = document.getElementById("majors-grid");
+      const categories = ["الكل", "علوم طبية", "تكنولوجيا وهندسة", "تعليم وتربية", "اقتصاد وقانون", "آداب ولغات"];
+
+      tabsEl.innerHTML = categories
+        .map(
+          (cat) => `
+            <button
+              type="button"
+              data-major-cat="${escapeHtml(cat)}"
+              class="yd-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer ${
+                selectedMajorCategory === cat ? "active" : ""
+              }"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `
+        )
+        .join("");
+
+      tabsEl.querySelectorAll("[data-major-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedMajorCategory = btn.getAttribute("data-major-cat");
+          renderMajorsSection();
+        });
+      });
+
+      const filtered =
+        selectedMajorCategory === "الكل"
+          ? MAJOR_GUIDES
+          : MAJOR_GUIDES.filter((m) => m.category === selectedMajorCategory);
+
+      gridEl.innerHTML = filtered
+        .map(
+          (m) => `
+            <article class="yd-surface yd-card-hover rounded-2xl p-5 flex flex-col h-full yd-fade-in">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold yd-accent-soft">${escapeHtml(m.category)}</span>
+                <span class="text-xs font-semibold yd-text-muted">${escapeHtml(m.duration)}</span>
+              </div>
+              <h3 class="text-base font-extrabold mb-2">${escapeHtml(m.name)}</h3>
+              <p class="text-sm yd-text-muted leading-relaxed flex-1 mb-3">${escapeHtml(m.summary)}</p>
+              <div class="pt-3 border-t yd-border space-y-1.5 text-xs yd-text-secondary">
+                <div><span class="font-bold">الشعب:</span> ${escapeHtml(m.streams)}</div>
+                <div><span class="font-bold">الآفاق:</span> ${escapeHtml(m.careers)}</div>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    function setupThresholdsControls() {
+      document.getElementById("thresholds-search").addEventListener("input", renderThresholdsTable);
+      document.getElementById("thresholds-category").addEventListener("change", renderThresholdsTable);
+    }
+
+    function renderThresholdsTable() {
+      const q = document.getElementById("thresholds-search").value.trim().toLowerCase();
+      const cat = document.getElementById("thresholds-category").value;
+      const tbody = document.getElementById("thresholds-tbody");
+
+      const filtered = THRESHOLDS_2026.filter((row) => {
+        const matchCat = cat === "الكل" || row.category === cat;
+        const matchQ =
+          !q || [row.major, row.category, row.stream, row.avg2026].join(" ").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center yd-text-muted font-semibold">لا توجد تخصصات مطابقة لبحثك</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (row) => `
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+              <td class="py-3.5 px-4 font-bold">${escapeHtml(row.major)}</td>
+              <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-bold yd-accent-soft whitespace-nowrap">${escapeHtml(row.category)}</span></td>
+              <td class="py-3.5 px-4 text-xs yd-text-secondary">${escapeHtml(row.stream)}</td>
+              <td class="py-3.5 px-4 text-center font-black tabular-nums yd-accent-text whitespace-nowrap" dir="ltr">${escapeHtml(row.avg2026)}</td>
+            </tr>
+          `
+        )
+        .join("");
+    }
+
+    async function loadOrientationDownloads() {
+      const grid = document.getElementById("orientation-downloads-grid");
+      try {
+        const files = await fetchDatabase();
+        const oriFiles = files.filter(
+          (f) => f.category === "أدلة وتوجيه جامعي" && !/عسكري|تجنيد/.test(String(f.title || ""))
+        );
+        if (oriFiles.length === 0) {
+          grid.innerHTML = `<div class="col-span-full yd-surface-alt rounded-2xl p-6 text-center text-sm yd-text-muted">لا توجد أدلة مضافة حالياً في data.json.</div>`;
+          return;
+        }
+        grid.innerHTML = oriFiles.map(createFileCardHtml).join("");
+      } catch (e) {
+        grid.innerHTML = `<div class="col-span-full yd-surface-alt rounded-2xl p-6 text-center text-sm yd-text-muted">تعذر تحميل ملفات التوجيه من data.json.</div>`;
+      }
+    }
+  </script>
+</body>
+</html>

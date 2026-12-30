@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إضافة ملف وتوليد JSON — Your Dourosek</title>
+  <meta name="description" content="أداة محلية لتوليد أكواد JSON وتحديث ملف data.json لموقع Your Dourosek بدون الحاجة لخادم خلفي." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    if (localStorage.getItem("yd_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Shared Sticky Navbar -->
+  <div id="site-navbar"></div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-2xl sm:text-3xl font-black mb-2">لوحة توليد ملفات JSON (محلية)</h1>
+      <p class="text-sm sm:text-base yd-text-muted">
+        أضف ملفاً تعليمياً جديداً لتوليد كود JSON جاهز للنسخ، أو ألصق محتوى <code class="px-1.5 py-0.5 rounded yd-surface-alt font-mono text-xs" dir="ltr">data.json</code> الحالي لدمج الملف الجديد وتحميله مباشرة.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Resource Form -->
+      <section class="lg:col-span-6 yd-surface rounded-3xl p-5 sm:p-6">
+        <h2 class="text-lg font-extrabold mb-4 pb-3 border-b yd-border">بيانات الملف الجديد</h2>
+
+        <form id="resource-form" class="space-y-4">
+          <div>
+            <label for="f-title" class="block text-sm font-bold mb-1.5">عنوان الملف <span class="text-rose-500">*</span></label>
+            <input
+              type="text"
+              id="f-title"
+              required
+              class="yd-input"
+              placeholder="مثال: ملخص شامل في الأعداد المركبة مع التمارين"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-stream" class="block text-sm font-bold mb-1.5">الشعبة <span class="text-rose-500">*</span></label>
+              <select id="f-stream" required class="yd-input cursor-pointer"></select>
+            </div>
+            <div>
+              <label for="f-subject" class="block text-sm font-bold mb-1.5">المادة <span class="text-rose-500">*</span></label>
+              <select id="f-subject" required class="yd-input cursor-pointer"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-category" class="block text-sm font-bold mb-1.5">التصنيف <span class="text-rose-500">*</span></label>
+              <select id="f-category" required class="yd-input cursor-pointer">
+                <option value="ملخصات الدروس">ملخصات الدروس</option>
+                <option value="سلاسل تمارين بالحل">سلاسل تمارين بالحل</option>
+                <option value="مواضيع البكالوريا">مواضيع البكالوريا</option>
+                <option value="فروض واختبارات">فروض واختبارات</option>
+                <option value="أدلة وتوجيه جامعي">أدلة وتوجيه جامعي</option>
+                <option value="خطط وتحديات">خطط وتحديات</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-year" class="block text-sm font-bold mb-1.5">السنة / الدورة <span class="text-rose-500">*</span></label>
+              <input type="text" id="f-year" required value="2027" class="yd-input" placeholder="2027" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-size" class="block text-sm font-bold mb-1.5">حجم الملف <span class="text-rose-500">*</span></label>
+              <input type="text" id="f-size" required dir="ltr" class="yd-input" placeholder="2.5 MB" />
+            </div>
+            <div>
+              <label for="f-id" class="block text-sm font-bold mb-1.5">المعرّف (ID)</label>
+              <input type="text" id="f-id" dir="ltr" class="yd-input" placeholder="تلقائي إن تُرك فارغاً" />
+            </div>
+          </div>
+
+          <div>
+            <label for="f-url" class="block text-sm font-bold mb-1.5">رابط التحميل المباشر <span class="text-rose-500">*</span></label>
+            <input
+              type="url"
+              id="f-url"
+              required
+              dir="ltr"
+              class="yd-input"
+              placeholder="https://drive.google.com/..."
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-2xl text-sm font-extrabold yd-accent-bg shadow-sm cursor-pointer transition-colors"
+          >
+            تحديث كود JSON وإضافته للقائمة
+          </button>
+        </form>
+      </section>
+
+      <!-- Output & Merge Panel -->
+      <div class="lg:col-span-6 space-y-6">
+        <!-- Generated Single Snippet -->
+        <section class="yd-surface rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-extrabold">1. كود JSON للعنصر الجديد</h2>
+            <button
+              type="button"
+              id="copy-snippet-btn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold yd-accent-bg cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+              </svg>
+              <span>نسخ الكود</span>
+            </button>
+          </div>
+          <pre
+            id="json-snippet-output"
+            dir="ltr"
+            class="yd-surface-alt rounded-2xl p-4 text-xs font-mono overflow-x-auto leading-relaxed max-h-64 text-left"
+          ></pre>
+        </section>
+
+        <!-- Merge Existing data.json & Download -->
+        <section class="yd-surface rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-extrabold">2. دمج مع data.json الحالي وتحميله</h2>
+            <button
+              type="button"
+              id="load-current-db-btn"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
+            >
+              جلب data.json الحالي
+            </button>
+          </div>
+          <p class="text-xs yd-text-muted mb-3">
+            ألصق محتوى ملف <code class="font-mono" dir="ltr">data.json</code> الحالي أدناه أو اضغط "جلب data.json الحالي"، ثم أضف الملف الجديد وحمّل النسخة المحدثة مباشرة.
+          </p>
+
+          <textarea
+            id="existing-json-textarea"
+            dir="ltr"
+            rows="6"
+            class="yd-input font-mono text-xs mb-3 text-left"
+            placeholder='[ { "id": "...", "title": "..." } ]'
+          ></textarea>
+
+          <div id="merge-status" class="hidden text-xs font-bold mb-3 px-3 py-2 rounded-xl"></div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button
+              type="button"
+              id="append-json-btn"
+              class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
+            >
+              إضافة العنصر للقائمة أعلاه
+            </button>
+            <button
+              type="button"
+              id="download-json-btn"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold yd-accent-bg cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>تحميل data.json المحدث</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <div id="site-footer"></div>
+
+  <script src="./js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedLayout("");
+      populateStreamSelect();
+      setupAdminEvents();
+      updateSnippetPreview();
+    });
+
+    function populateStreamSelect() {
+      const streamSelect = document.getElementById("f-stream");
+      streamSelect.innerHTML =
+        BAC_STREAMS.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("") +
+        `<option value="all">جميع الشعب (توجيه / خطط)</option>`;
+      populateSubjectSelect(streamSelect.value);
+    }
+
+    function populateSubjectSelect(streamId) {
+      const subjectSelect = document.getElementById("f-subject");
+      if (!subjectSelect) return;
+
+      if (streamId === "all") {
+        const generalSubjects = ["توجيه جامعي", "خطط وتحديات", "نصائح عامة"];
+        subjectSelect.innerHTML = generalSubjects
+          .map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`)
+          .join("");
+        return;
+      }
+
+      const stream = getStreamById(streamId);
+      if (!stream) return;
+
+      subjectSelect.innerHTML = stream.subjects
+        .map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`)
+        .join("");
+    }
+
+    function buildResourceObject() {
+      const streamId = document.getElementById("f-stream").value;
+      const stream = getStreamById(streamId);
+      const title = document.getElementById("f-title").value.trim();
+      const subject = document.getElementById("f-subject").value;
+      const category = document.getElementById("f-category").value;
+      const year = document.getElementById("f-year").value.trim() || "2027";
+      const fileSize = document.getElementById("f-size").value.trim() || "1.0 MB";
+      const downloadUrl = document.getElementById("f-url").value.trim();
+      const customId = document.getElementById("f-id").value.trim();
+      const today = new Date().toISOString().slice(0, 10);
+
+      const generatedId =
+        customId ||
+        `${streamId}-${Date.now().toString(36).slice(-5)}`;
+
+      return {
+        id: generatedId,
+        title: title || "عنوان الملف الجديد",
+        stream: streamId,
+        streamLabel: streamId === "all" ? "جميع الشعب" : (stream ? stream.name : streamId),
+        subject,
+        category,
+        year,
+        fileSize,
+        dateAdded: today,
+        downloadUrl: downloadUrl || "https://example.com/file.pdf",
+      };
+    }
+
+    function updateSnippetPreview() {
+      const obj = buildResourceObject();
+      document.getElementById("json-snippet-output").textContent = JSON.stringify(obj, null, 2);
+    }
+
+    function setMergeStatus(msg, isError = false) {
+      const el = document.getElementById("merge-status");
+      el.classList.remove("hidden");
+      el.textContent = msg;
+      el.className = isError
+        ? "text-xs font-bold mb-3 px-3 py-2 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
+        : "text-xs font-bold mb-3 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300";
+    }
+
+    function setupAdminEvents() {
+      const form = document.getElementById("resource-form");
+      const streamSelect = document.getElementById("f-stream");
+
+      streamSelect.addEventListener("change", () => {
+        populateSubjectSelect(streamSelect.value);
+        updateSnippetPreview();
+      });
+
+      form.querySelectorAll("input, select").forEach((el) => {
+        el.addEventListener("input", updateSnippetPreview);
+        el.addEventListener("change", updateSnippetPreview);
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        updateSnippetPreview();
+        appendToExistingJson();
+      });
+
+      document.getElementById("copy-snippet-btn").addEventListener("click", async () => {
+        const text = document.getElementById("json-snippet-output").textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("تم نسخ كود JSON بنجاح");
+        } catch (err) {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+          showToast("تم نسخ كود JSON بنجاح");
+        }
+      });
+
+      document.getElementById("load-current-db-btn").addEventListener("click", async () => {
+        try {
+          const data = await fetchDatabase();
+          document.getElementById("existing-json-textarea").value = JSON.stringify(data, null, 2);
+          setMergeStatus(`تم جلب data.json الحالي بنجاح (${data.length} ملف).`);
+        } catch (err) {
+          setMergeStatus("تعذر جلب data.json تلقائياً. يمكنك لصق المحتوى يدوياً.", true);
+        }
+      });
+
+      document.getElementById("append-json-btn").addEventListener("click", appendToExistingJson);
+
+      document.getElementById("download-json-btn").addEventListener("click", () => {
+        const raw = document.getElementById("existing-json-textarea").value.trim();
+        let outputData;
+
+        if (!raw) {
+          outputData = [buildResourceObject()];
+        } else {
+          try {
+            outputData = JSON.parse(raw);
+            if (!Array.isArray(outputData)) {
+              throw new Error("not array");
+            }
+          } catch (err) {
+            setMergeStatus("تنسيق JSON في الصندوق غير صحيح. يرجى التحقق منه قبل التحميل.", true);
+            return;
+          }
+        }
+
+        const blob = new Blob([JSON.stringify(outputData, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("تم تحميل ملف data.json المحدث");
+      });
+    }
+
+    function appendToExistingJson() {
+      const textarea = document.getElementById("existing-json-textarea");
+      const raw = textarea.value.trim();
+      const newObj = buildResourceObject();
+
+      let list = [];
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) {
+            setMergeStatus("يجب أن يكون محتوى data.json عبارة عن مصفوفة JSON تبدأ بـ [ وتنتهي بـ ].", true);
+            return;
+          }
+          list = parsed;
+        } catch (err) {
+          setMergeStatus("تعذر قراءة JSON الحالي — تأكد من عدم وجود فاصلة زائدة أو خطأ نحوي.", true);
+          return;
+        }
+      }
+
+      list.unshift(newObj);
+      textarea.value = JSON.stringify(list, null, 2);
+      setMergeStatus(`تمت إضافة "${newObj.title}" بنجاح! الإجمالي الآن: ${list.length} ملف.`);
+      showToast("تمت إضافة الملف إلى القائمة");
+    }
+  </script>
+</body>
+</html>
